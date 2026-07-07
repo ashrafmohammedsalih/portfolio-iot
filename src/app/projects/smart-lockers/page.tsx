@@ -80,23 +80,28 @@ export default function SmartLockersPage() {
           <ChocolateIntro accent={GOLD} />
         </div>
 
-        {/* Product showcase image */}
-        <div className="relative z-[1] mx-auto max-w-6xl px-6 pb-20">
-          <div className="relative rounded-3xl overflow-hidden border" style={{ borderColor: `${GOLD}30` }}>
-            <Img
-              src="/images/smart-lockers/chocolate-gifts.jpg"
-              alt="Chocolate & Gifts smart-locker wall — chocolates, flowers, and gift boxes with QR unlock"
-              width={1600}
-              height={1200}
-              className="w-full h-auto"
-              sizes="(max-width: 1024px) 100vw, 1024px"
-            />
-          </div>
-        </div>
       </div>
 
       {/* ── Client-side animated sections ── */}
       <SmartLockersClient />
+
+      {/* ── Product showcase image ── */}
+      <section className="mx-auto max-w-6xl px-6 py-20 border-t border-foreground/5">
+        <div className="flex items-center gap-3 mb-6">
+          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: GOLD }} />
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-foreground/30 font-mono">The Machine</h2>
+        </div>
+        <div className="relative rounded-3xl overflow-hidden border" style={{ borderColor: `${GOLD}30` }}>
+          <Img
+            src="/images/smart-lockers/chocolate-gifts.jpg"
+            alt="Chocolate & Gifts smart-locker wall — chocolates, flowers, and gift boxes with QR unlock"
+            width={1600}
+            height={1200}
+            className="w-full h-auto"
+            sizes="(max-width: 1024px) 100vw, 1024px"
+          />
+        </div>
+      </section>
 
       {/* ── Footer nav ── */}
       <section className="border-t border-foreground/10">

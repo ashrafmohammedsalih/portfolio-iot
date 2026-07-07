@@ -278,7 +278,7 @@ export const projects: Project[] = [
     category: "iot",
     color: "#0d5e4f",
     logo: "/images/ministry-of-industry/ministry-logo.png",
-    preview: "/images/ministry-of-industry/machine-front.jpg",
+    preview: "/images/ministry-of-industry/machine-side.jpg",
     previewType: "wide",
     summary:
       "Automated employee purchase system using NFC/RFID access cards with vending machines. Deployed on dual Windows Server infrastructure with IIS application pools, MSSQL database, and Kerberos authentication between web and database servers. Virtual daily point balance with classification-based quotas and purchase rules.",

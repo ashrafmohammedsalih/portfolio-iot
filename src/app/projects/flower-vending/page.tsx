@@ -64,18 +64,51 @@ export default function FlowerVendingPage() {
           </div>
         </div>
 
-        {/* Product showcase image */}
+        {/* Product showcase — image 2/3 + details panel 1/3 (brochure style) */}
         <div className="relative z-[1] mx-auto max-w-6xl px-6 pb-20">
-          <div className="relative rounded-3xl overflow-hidden border" style={{ borderColor: `${ROSE}30` }}>
-            <Img
-              src="/images/flowers/flowers-wall.jpg"
-              alt="Flower vending machine — a smart-locker wall of fresh bouquets with QR unlock"
-              width={1600}
-              height={1200}
-              className="w-full h-auto"
-              priority
-              sizes="(max-width: 1024px) 100vw, 1024px"
-            />
+          <div className="grid md:grid-cols-3 items-stretch rounded-3xl overflow-hidden border border-foreground/10">
+            {/* Image — 2/3, shown in full */}
+            <div className="md:col-span-2 bg-black/20">
+              <Img
+                src="/images/flowers/flowers-wall.jpg"
+                alt="Flower vending machine — a smart-locker wall of fresh bouquets with QR unlock"
+                width={1701}
+                height={1707}
+                className="w-full h-auto"
+                priority
+                sizes="(max-width: 768px) 100vw, 66vw"
+              />
+            </div>
+
+            {/* Details — 1/3 */}
+            <div
+              className="md:col-span-1 p-7 sm:p-8 flex flex-col justify-center text-white"
+              style={{ background: "linear-gradient(160deg, #1e5fa8 0%, #2597b3 55%, #34c0c0 100%)" }}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/15 border border-white/25">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 9c0-3 1.5-5 0-7-1.5 2 0 4 0 7zM12 15c0 3-1.5 5 0 7 1.5-2 0-4 0-7zM9 12c-3 0-5-1.5-7 0 2 1.5 4 0 7 0zM15 12c3 0 5 1.5 7 0-2-1.5-4 0-7 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-base font-bold" dir="rtl">مكائن البيع الذاتي للزهور</p>
+                  <p className="text-base font-bold">Flower Vending Machines</p>
+                </div>
+              </div>
+
+              <p className="text-sm leading-relaxed text-white/90 mb-4">
+                A smart self-service flower wall — an illuminated grid of transparent lockers, each
+                showcasing a fresh bouquet. Customers scan the QR code on a locker to pay, and that
+                door unlocks instantly.
+              </p>
+              <p className="text-sm leading-relaxed text-white/80">
+                Built on the same smart-locker platform as Chocolate &amp; Gifts: a Raspberry Pi agent
+                driving lock boards over RS485, MQTT cloud connectivity, cashless QR purchase, and
+                climate control to keep every bouquet fresh.
+              </p>
+            </div>
           </div>
         </div>
       </div>

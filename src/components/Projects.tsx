@@ -12,7 +12,7 @@ const fadeUp = {
 };
 
 // The three flagship projects — always featured with focus.
-const MAIN_SLUGS = ["smart-lockers", "flower-vending", "wasfty", "khozama-meals", "ministry-of-industry", "smart-vending-app"];
+const MAIN_SLUGS = ["smart-lockers", "wasfty", "khozama-meals", "ministry-of-industry", "smart-vending-app"];
 
 const filterCounts = {
   all: projects.length,
