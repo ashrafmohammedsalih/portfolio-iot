@@ -230,6 +230,48 @@ export const experiences = [
 
 export const projects: Project[] = [
   {
+    slug: "smart-lockers",
+    title: "Chocolate & Gifts — Smart Gifting Machines",
+    company: "MOGAH ALTHAQAH EST",
+    category: "iot",
+    color: "#c6a24a",
+    preview: "/images/smart-lockers/chocolate-gifts.jpg",
+    previewType: "wide",
+    summary:
+      "A premium self-service Chocolate & Gifts machine — an elegant smart-locker wall for luxury retail and hotel lobbies. Each transparent locker holds curated chocolates, flower arrangements, and baby & gift boxes; the customer scans the QR code on a locker to pay and the door unlocks instantly. Built on Raspberry Pi with RS485 lock control, QR-based purchase, and MQTT cloud connectivity for remote inventory and monitoring.",
+    highlights: [
+      "Elegant smart-locker wall for chocolates, flowers, and gift boxes — a premium retail & hotel-lobby experience",
+      "QR-per-locker purchase: scan the code on any locker to pay, and that door unlocks instantly",
+      "Individually addressable transparent lockers with electronic latches",
+      "Raspberry Pi control agent driving lock boards over RS485 serial",
+      "Cloud-connected via MQTT for remote lock/unlock, inventory, and monitoring",
+      "Cashless, unattended operation via QR / payment gateway",
+    ],
+    tech: ["Python", "Raspberry Pi", "RS485", "MQTT", "QR Payments", "Smart Locker Hardware", "Backend API"],
+    images: [],
+  },
+  {
+    slug: "flower-vending",
+    title: "Flower Vending Machines",
+    company: "MOGAH ALTHAQAH EST",
+    category: "iot",
+    color: "#d18aa4",
+    preview: "/images/flowers/flowers-wall.jpg",
+    previewType: "wide",
+    summary:
+      "A premium self-service flower vending machine — an elegant smart-locker wall for malls, hotels, and gifting destinations. Each transparent locker displays a fresh bouquet; the customer scans the QR code on a locker to pay and the door unlocks instantly. Built on the same smart-locker platform as Chocolate & Gifts — Raspberry Pi with RS485 lock control, QR-based purchase, and MQTT cloud connectivity for remote inventory and monitoring.",
+    highlights: [
+      "Elegant smart-locker flower wall — a premium retail, hotel, and gifting experience",
+      "QR-per-locker purchase: scan the code on any locker to pay, and that door unlocks instantly",
+      "Individually addressable transparent lockers with electronic latches, each showcasing a bouquet",
+      "Raspberry Pi control agent driving lock boards over RS485 serial",
+      "Cloud-connected via MQTT for remote lock/unlock, inventory, and monitoring",
+      "Cashless, unattended operation via QR / payment gateway",
+    ],
+    tech: ["Python", "Raspberry Pi", "RS485", "MQTT", "QR Payments", "Smart Locker Hardware", "Backend API"],
+    images: [],
+  },
+  {
     slug: "ministry-of-industry",
     title: "Ministry of Industry \u2014 Employee Purchase System",
     company: "MOGAH ALTHAQAH EST",
@@ -255,31 +297,13 @@ export const projects: Project[] = [
     images: [],
   },
   {
-    slug: "smart-lockers",
-    title: "Smart Lockers",
-    company: "MOGAH ALTHAQAH EST",
-    category: "iot",
-    color: "#06b6d4",
-    preview: "/images/smart-lockers/locker-system.webp",
-    previewType: "wide",
-    summary:
-      "Smart locker service built with Python on Raspberry Pi, communicating with locker board hardware via serial port for lock/unlock control.",
-    highlights: [
-      "Raspberry Pi-based locker control system",
-      "Serial port communication with locker board hardware",
-      "Remote lock/unlock via backend API and MQTT",
-    ],
-    tech: ["Python", "Raspberry Pi", "Serial Communication", "MQTT"],
-    images: [],
-  },
-  {
     slug: "khozama-meals",
     title: "Khozama Meals",
     company: "AL KUZAMA TRADING CO",
     category: "app",
     color: "#1a3a4a",
     logo: "/images/khozama-meals/kuzama-logo.png",
-    preview: "/images/khozama-meals/banner.png",
+    preview: "/images/khozama-meals/slide-cover.jpg",
     previewType: "wide" as const,
     summary:
       "A smart meal subscription platform (Al Kuzama Trading Co / \u0634\u0631\u0643\u0629 \u0627\u0644\u062E\u0632\u0627\u0645\u0649 \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629) for corporate workplaces. Employees subscribe via the app, choose daily meals, and collect them from Smart Locker machines at their office floor \u2014 the app decides who gets what, the machine just delivers. A complete digital food ecosystem: subscription management, meal planning, QR-based locker pickup, and an operations dashboard.",
@@ -748,7 +772,7 @@ export const projects: Project[] = [
     category: "iot",
     color: "#1B3A5C",
     logo: "/images/wasfty/banner.png",
-    preview: "/images/wasfty/banner.png",
+    preview: "/images/wasfty/machine-2.jpeg",
     previewType: "wide" as const,
     mockupType: "kiosk",
     summary:

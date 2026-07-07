@@ -16,7 +16,7 @@ function SectionTitle({ num, title, sub }: { num: string; title: string; sub?: s
       className="mb-10"
     >
       <div className="flex items-center gap-3 mb-2">
-        <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-bold font-mono bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+        <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-bold font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30">
           {num}
         </span>
         <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
@@ -30,10 +30,10 @@ function HardwareCard({ title, specs, desc }: { title: string; specs: string; de
   return (
     <motion.div
       variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ duration: 0.4 }}
-      className="bg-card rounded-2xl border border-foreground/10 p-6 hover:border-cyan-500/30 transition-colors"
+      className="bg-card rounded-2xl border border-foreground/10 p-6 hover:border-amber-500/30 transition-colors"
     >
       <h3 className="text-base font-semibold text-foreground mb-1">{title}</h3>
-      <p className="text-xs font-mono text-cyan-400/70 mb-3">{specs}</p>
+      <p className="text-xs font-mono text-amber-400/70 mb-3">{specs}</p>
       <p className="text-sm text-foreground/40 leading-relaxed">{desc}</p>
     </motion.div>
   );
@@ -207,7 +207,7 @@ export default function SmartLockersClient() {
             {[
               { step: "1", label: "App / API", detail: "User taps \"Open Locker\" or backend triggers unlock command", color: "bg-violet-500/20 text-violet-400 border-violet-500/30" },
               { step: "2", label: "MQTT Broker", detail: "Command published to topic locker/{machine_id}/unlock with lock_id payload", color: "bg-blue-500/20 text-blue-400 border-blue-500/30" },
-              { step: "3", label: "Python Agent", detail: "Raspberry Pi subscribes, receives message, translates to RS485 serial frame", color: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30" },
+              { step: "3", label: "Python Agent", detail: "Raspberry Pi subscribes, receives message, translates to RS485 serial frame", color: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
               { step: "4", label: "KR-CU24", detail: "Board receives RS485 command, validates address, triggers 12V pulse to lock solenoid", color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" },
               { step: "5", label: "Lock Opens", detail: "Electromagnetic latch retracts, IR sensor confirms door opened, LED turns green", color: "bg-green-500/20 text-green-400 border-green-500/30" },
             ].map((item, i) => (
@@ -284,15 +284,15 @@ export default function SmartLockersClient() {
               className="bg-card rounded-2xl border border-foreground/10 overflow-hidden"
             >
               <div className="px-5 py-3 border-b border-foreground/5 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                <span className="text-xs font-mono text-cyan-400/70 font-bold tracking-wider">UNLOCK COMMAND FRAME</span>
+                <span className="w-2 h-2 rounded-full bg-amber-400" />
+                <span className="text-xs font-mono text-amber-400/70 font-bold tracking-wider">UNLOCK COMMAND FRAME</span>
               </div>
               <div className="p-5 font-mono text-sm">
                 <div className="flex flex-wrap gap-2 mb-4">
                   {[
                     { byte: "0x02", label: "STX", color: "bg-violet-500/20 text-violet-300 border-violet-500/30" },
                     { byte: "0x01", label: "Board Addr", color: "bg-blue-500/20 text-blue-300 border-blue-500/30" },
-                    { byte: "0x4F", label: "CMD: Open", color: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30" },
+                    { byte: "0x4F", label: "CMD: Open", color: "bg-amber-500/20 text-amber-300 border-amber-500/30" },
                     { byte: "0x05", label: "Lock #5", color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30" },
                     { byte: "0xXX", label: "Checksum", color: "bg-amber-500/20 text-amber-300 border-amber-500/30" },
                     { byte: "0x03", label: "ETX", color: "bg-violet-500/20 text-violet-300 border-violet-500/30" },
@@ -361,7 +361,7 @@ export default function SmartLockersClient() {
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 className="bg-card rounded-2xl border border-foreground/10 p-6"
               >
-                <h3 className="text-sm font-mono font-bold text-cyan-400 mb-2">{mod.title}</h3>
+                <h3 className="text-sm font-mono font-bold text-amber-400 mb-2">{mod.title}</h3>
                 <p className="text-sm text-foreground/40 leading-relaxed">{mod.desc}</p>
               </motion.div>
             ))}
@@ -403,7 +403,7 @@ export default function SmartLockersClient() {
               { num: "<200", label: "ms response time" },
             ].map((stat) => (
               <div key={stat.label} className="bg-card rounded-xl border border-foreground/10 p-4 text-center">
-                <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">{stat.num}</div>
+                <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-500">{stat.num}</div>
                 <div className="text-xs text-foreground/30 mt-1 font-mono">{stat.label}</div>
               </div>
             ))}
@@ -414,19 +414,20 @@ export default function SmartLockersClient() {
       {/* ── Use Cases ── */}
       <section className="py-20 border-t border-foreground/5">
         <div className="mx-auto max-w-6xl px-6">
-          <SectionTitle num="07" title="Deployed Use Cases" sub="Where this system is actively running" />
+          <SectionTitle num="07" title="Deployed Use Cases" sub="The same locker engine powers a range of products" />
 
-          <div className="ml-11 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl">
+          <div className="ml-11 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { icon: "🥗", title: "Khozama Meals", desc: "Smart locker boxes at corporate offices. Meals delivered by catering, employees open locker from the Khozama app via MQTT → Python Agent → RS485 → Lock opens." },
-              { icon: "📦", title: "Parcel Lockers", desc: "Self-service parcel collection points. Delivery driver locks parcel, recipient gets SMS with code, code triggers unlock via backend → MQTT → Agent." },
-              { icon: "🏥", title: "Wasfty Pharmacy", desc: "Medication storage lockers in healthcare facilities. Pharmacist loads prescriptions, patient scans QR, system unlocks the correct compartment." },
+              { icon: "🍫", title: "Chocolate & Gifts", desc: "Premium self-service gifting wall for retail and hotel lobbies. Customer scans the QR on a locker to pay, and that door unlocks instantly to collect chocolates, flowers, or a gift box." },
+              { icon: "🥗", title: "Khozama Meals", desc: "Smart locker boxes at corporate offices. Meals delivered by catering; employees open their locker from the Khozama app via MQTT → Python Agent → RS485 → lock opens." },
+              { icon: "📦", title: "Parcel Lockers", desc: "Self-service parcel collection points. Driver locks the parcel, recipient gets a code, and the code triggers unlock via backend → MQTT → Agent." },
+              { icon: "🏥", title: "Wasfaty Pharmacy", desc: "Medication storage lockers in healthcare facilities. Pharmacist loads prescriptions, patient scans a QR, and the correct compartment unlocks." },
             ].map((uc, i) => (
               <motion.div
                 key={uc.title}
                 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-card rounded-2xl border border-foreground/10 p-6 hover:border-cyan-500/30 transition-colors"
+                className="bg-card rounded-2xl border border-foreground/10 p-6 hover:border-amber-500/30 transition-colors"
               >
                 <div className="text-3xl mb-3">{uc.icon}</div>
                 <h3 className="text-base font-semibold text-foreground mb-2">{uc.title}</h3>
@@ -445,7 +446,7 @@ export default function SmartLockersClient() {
           {/* System overview banner */}
           <motion.div
             variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}
-            className="ml-11 mb-12 bg-gradient-to-r from-cyan-500/5 to-emerald-500/5 rounded-2xl border border-cyan-500/10 p-6 flex flex-col md:flex-row items-center gap-6"
+            className="ml-11 mb-12 bg-gradient-to-r from-amber-500/5 to-yellow-500/5 rounded-2xl border border-amber-500/10 p-6 flex flex-col md:flex-row items-center gap-6"
           >
             <div className="relative w-full md:w-64 h-48 flex-shrink-0 rounded-xl overflow-hidden bg-foreground/5">
               <Img src="/images/smart-lockers/locker-system.webp" alt="KERONG Smart Locker System Solution" fill className="object-contain p-2" />
@@ -457,7 +458,7 @@ export default function SmartLockersClient() {
               </p>
               <div className="flex flex-wrap gap-2">
                 {["CE Certified", "FCC Certified", "RoHS", "ISO9001", "500K Cycle Life"].map((cert) => (
-                  <span key={cert} className="px-2.5 py-1 text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/20 rounded-full text-cyan-400/80">
+                  <span key={cert} className="px-2.5 py-1 text-[10px] font-mono bg-amber-500/10 border border-amber-500/20 rounded-full text-amber-400/80">
                     {cert}
                   </span>
                 ))}

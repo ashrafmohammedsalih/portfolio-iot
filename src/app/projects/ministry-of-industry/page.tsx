@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Img from "@/components/Img";
+import PhotoGallery from "@/components/PhotoGallery";
 import MinistryClient from "./MinistryClient";
 
 export const metadata = {
@@ -82,50 +83,38 @@ export default function MinistryPage() {
 
       {/* ── Real Photos Gallery ── */}
       <section className="mx-auto max-w-6xl px-6 py-20 border-t border-foreground/5">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-foreground/30 font-mono mb-8">
-          Deployed at Ministry of Industry — Riyadh
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="md:col-span-1 relative aspect-[3/5] rounded-2xl overflow-hidden border border-foreground/10">
-            <Img
-              src="/images/ministry-of-industry/lobby-signage.jpg"
-              alt="Digital signage in the Ministry lobby announcing the free meal vending service"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-            />
-            <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-              <p className="text-foreground text-sm font-medium">Ministry Lobby Signage</p>
-              <p className="text-foreground/50 text-xs font-mono">خدمة مكائن الوجبات المجانية</p>
-            </div>
-          </div>
-          <div className="md:col-span-1 relative aspect-[3/4] rounded-2xl overflow-hidden border border-foreground/10">
-            <Img
-              src="/images/ministry-of-industry/machine-front.jpg"
-              alt="Afen vending machine front view with refrigerated shelves, touchscreen, and NFC reader"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-            />
-            <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-              <p className="text-foreground text-sm font-medium">Afen Smart Vending Machine</p>
-              <p className="text-foreground/50 text-xs font-mono">Touchscreen + NFC Card Reader</p>
-            </div>
-          </div>
-          <div className="md:col-span-1 relative aspect-[3/4] rounded-2xl overflow-hidden border border-foreground/10">
-            <Img
-              src="/images/ministry-of-industry/machine-side.jpg"
-              alt="Side view of branded vending machine — المذاق مو طبيعي — صناعة سعودية"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-            />
-            <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-              <p className="text-foreground text-sm font-medium">Branded Machine</p>
-              <p className="text-foreground/50 text-xs font-mono">المذاق مو طبيعي — صناعة سعودية</p>
-            </div>
-          </div>
+        <div className="flex items-center gap-3 mb-10">
+          <span className="w-2 h-2 rounded-full bg-emerald-400" />
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-foreground/30 font-mono">
+            Deployed at Ministry of Industry — Riyadh
+          </h2>
         </div>
+        <PhotoGallery
+          photos={[
+            {
+              src: "/images/ministry-of-industry/machine-front.jpg",
+              alt: "Afen vending machine front view with refrigerated shelves, touchscreen, and NFC reader",
+              title: "Afen Smart Vending Machine",
+              sub: "Touchscreen + NFC Card Reader",
+              tag: "The Machine",
+            },
+            {
+              src: "/images/ministry-of-industry/machine-side.jpg",
+              alt: "Side view of branded vending machine",
+              title: "Branded Machine",
+              sub: "المذاق مو طبيعي — صناعة سعودية",
+              tag: "Branding",
+            },
+            {
+              src: "/images/ministry-of-industry/lobby-signage.jpg",
+              alt: "Digital signage in the Ministry lobby announcing the free meal vending service",
+              title: "Ministry Lobby Signage",
+              sub: "خدمة مكائن الوجبات المجانية",
+              tag: "Lobby",
+            },
+          ]}
+          accent="#10b981"
+        />
       </section>
 
       {/* ── Client-side animated sections ── */}
